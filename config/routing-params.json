@@ -1,0 +1,54 @@
+{
+  "pruning": {
+    "spatialToleranceDegrees": 0.02,
+    "vmgThreshold": 0.4,
+    "maxLateralDeviationNm": 100,
+    "lateralGrowthNmPerHour": 15,
+    "sectorCount": 16
+  },
+  "propagation": {
+    "timeStepHours": 1,
+    "headingIncrementDegrees": 10,
+    "maxDurationHours": 120
+  },
+  "optimization": {
+    "mode": "balanced"
+  },
+  "maxPointsPerIsochrone": 10000,
+  "maxIsochrones": 100,
+  "profiles": {
+    "aggressive": {
+      "pruning": {
+        "spatialToleranceDegrees": 0.05,
+        "vmgThreshold": 0.5,
+        "sectorCount": 12
+      },
+      "propagation": {
+        "timeStepHours": 1,
+        "headingIncrementDegrees": 15
+      }
+    },
+    "balanced": {
+      "pruning": {
+        "spatialToleranceDegrees": 0.02,
+        "vmgThreshold": 0.4,
+        "sectorCount": 16
+      },
+      "propagation": {
+        "timeStepHours": 1,
+        "headingIncrementDegrees": 10
+      }
+    },
+    "conservative": {
+      "pruning": {
+        "spatialToleranceDegrees": 0.01,
+        "vmgThreshold": 0.3,
+        "sectorCount": 24
+      },
+      "propagation": {
+        "timeStepHours": 0.5,
+        "headingIncrementDegrees": 5
+      }
+    }
+  }
+}

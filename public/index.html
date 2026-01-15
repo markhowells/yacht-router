@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sailing yacht route planning system" />
+    <meta name="theme-color" content="#1e3a8a" />
+    <title>Yacht Router</title>
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+
+    <!-- App CSS -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      header {
+        background: #1e3a8a;
+        color: white;
+        padding: 1rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      main {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      #map {
+        flex: 1;
+        background: #e5e7eb;
+      }
+
+      aside {
+        width: 320px;
+        background: white;
+        border-left: 1px solid #e5e7eb;
+        overflow-y: auto;
+        padding: 1rem;
+      }
+
+      .section {
+        margin-bottom: 1.5rem;
+      }
+
+      .section h2 {
+        font-size: 1.1rem;
+        margin-bottom: 0.75rem;
+        color: #1e3a8a;
+      }
+
+      .waypoint-info {
+        padding: 0.5rem;
+        background: #f3f4f6;
+        border-radius: 4px;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+      }
+
+      button {
+        width: 100%;
+        padding: 0.75rem;
+        margin-bottom: 0.5rem;
+        background: #1e3a8a;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      button:hover {
+        background: #1e40af;
+      }
+
+      button:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+      }
+
+      button.secondary {
+        background: #6b7280;
+      }
+
+      button.secondary:hover {
+        background: #4b5563;
+      }
+
+      #status {
+        padding: 0.75rem;
+        background: #fef3c7;
+        border-left: 4px solid #f59e0b;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+      }
+
+      #progress {
+        display: none;
+        padding: 0.75rem;
+        background: #dbeafe;
+        border-left: 4px solid #3b82f6;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+      }
+
+      #error {
+        display: none;
+        padding: 0.75rem;
+        background: #fee2e2;
+        border-left: 4px solid #ef4444;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+      }
+
+      #route-stats {
+        padding: 1rem;
+        background: #f3f4f6;
+        border-radius: 4px;
+      }
+
+      #route-stats h3 {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+        color: #1e3a8a;
+      }
+
+      #route-stats p {
+        margin-bottom: 0.25rem;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        main {
+          flex-direction: column;
+        }
+
+        aside {
+          width: 100%;
+          max-height: 50vh;
+          border-left: none;
+          border-top: 1px solid #e5e7eb;
+        }
+      }
+    </style>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+  </head>
+  <body>
+    <header>
+      <h1>Yacht Router</h1>
+    </header>
+
+    <main>
+      <div id="map"></div>
+
+      <aside>
+        <div id="status">Click on map to set start point</div>
+        <div id="progress"></div>
+        <div id="error"></div>
+
+        <div class="section">
+          <h2>Waypoints</h2>
+          <div id="start-point" class="waypoint-info">Start: Not set</div>
+          <div id="end-point" class="waypoint-info">End: Not set</div>
+          <button id="set-start" class="secondary">Set Start Point</button>
+          <button id="set-end" class="secondary">Set End Point</button>
+        </div>
+
+        <div class="section">
+          <h2>Route Control</h2>
+          <button id="compute-route" disabled>Compute Route</button>
+          <button id="clear-route" class="secondary">Clear Route</button>
+        </div>
+
+        <div class="section">
+          <h2>Route Statistics</h2>
+          <div id="route-stats"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Leaflet JS -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <!-- App JS -->
+    <script type="module" src="/src/web/app.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered:', registration);
+            })
+            .catch((error) => {
+              console.log('SW registration failed:', error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>

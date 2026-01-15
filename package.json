@@ -1,0 +1,36 @@
+{
+  "name": "yacht-router",
+  "version": "0.1.0",
+  "description": "Sailing yacht route planning system using Modified Isochrone algorithm",
+  "type": "module",
+  "main": "src/api/server.js",
+  "scripts": {
+    "start": "node src/api/server.js",
+    "dev": "node --watch src/api/server.js",
+    "test": "node --test tests/**/*.test.js",
+    "test:unit": "node --test tests/unit/**/*.test.js",
+    "test:integration": "node --test tests/integration/**/*.test.js",
+    "build:web": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "sailing",
+    "routing",
+    "isochrone",
+    "weather-routing",
+    "navigation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@turf/turf": "^7.0.0",
+    "express": "^4.18.2",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
